@@ -157,15 +157,15 @@ const app = new BoxComponent({
 ### Example render
 
 ```
-┌── Dashboard ─────────────────────┐
-│ ┌── Logs ──────────────────────┐ │
-│ │ [INFO] App started           │ │
-│ │ [WARN] Low memory            │ │
-│ │ [ERROR] Something failed     │ │
-│ └──────────────────────────────┘ │
+┌── Dashboard ─────────────────────────┐
+│ ┌── Logs ──────────────────────────┐ │
+│ │ [INFO] App started               │ │
+│ │ [WARN] Low memory                │ │
+│ │ [ERROR] Something failed         │ │
+│ └──────────────────────────────────┘ │
 │ [Add log] [x] Enable feature  <1/10> │
-│ UI Demo                    v1.0 │
-└─────────────────────────────────┘
+│ UI Demo                         v1.0 │
+└──────────────────────────────────────┘
 ```
 
 ---
