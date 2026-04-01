@@ -1,155 +1,87 @@
 # ⚙️ Advanced Manifests
 
-> *From simple metadata to a fully automated system.*
+> *Building a real dependency and deployment system.*
 
 ---
 
-## ✨ Overview
+## 🔗 Dependency Graph
 
-Advanced manifests extend the basic manifest system with additional capabilities:
+Manifests form a graph:
 
-* dependencies
-* versioning
-* optional features
-* future automation support
-
-👉 These features are **optional**, but designed to scale EmberCore.
-
----
-
-## 📦 Extended Structure
-
-Example of an advanced manifest:
-
-```json id="k3x9r2"
-{
-  "name": "inventory",
-  "type": "core",
-  "entry": "./inventory.ts",
-
-  "version": "1.0.0",
-  "dependencies": [],
-  "tags": ["storage", "items"]
-}
+```text
+peripheral → inventory → project
 ```
 
----
-
-## 🔗 Dependencies
-
-Declare dependencies between modules:
-
-```json id="z8p2fm"
-{
-  "dependencies": ["peripheral", "logger"]
-}
-```
-
-### Rules
-
-* Must reference other manifest `name`
-* Should stay minimal
-* Avoid circular dependencies
-
-### Purpose
-
-* future dependency resolver
-* automatic loading order
-* validation
+👉 Enables automatic ordering and loading.
 
 ---
 
-## 🏷️ Tags
+## 🧠 Resolution
 
-Tags describe what a module does:
-
-```json id="q2l8dj"
-{
-  "tags": ["ui", "rendering", "text"]
-}
-```
-
-### Use cases
-
-* filtering modules
-* discovery
-* tooling (CLI, UI)
-
----
-
-## 🔢 Versioning
-
-```json id="k1v9c0"
-{
-  "version": "1.0.0"
-}
-```
-
-### Purpose
-
-* update systems
-* compatibility checks
-* deployment pipelines
-
----
-
-## ⚙️ Optional Fields
-
-You can extend manifests with custom metadata:
-
-```json id="x9m2ab"
-{
-  "internal": true,
-  "experimental": true
-}
-```
-
-### Examples
-
-* `internal` → not exposed publicly
-* `experimental` → unstable feature
-* `deprecated` → planned removal
-
----
-
-## 🧠 Resolution Concept (Future)
-
-In the future, EmberCore could:
+Future system:
 
 1. Resolve dependencies
-2. Sort modules
-3. Load automatically
+2. Sort graph
+3. Load/install
 
-```text id="p8z3l1"
-peripheral → inventory → storage-module → project
+---
+
+## 📦 Install Strategies
+
+Projects can define installation behavior:
+
+```json
+{
+  "install": {
+    "root": "/apps/project",
+    "startup": true,
+    "preserve": ["config.lua"]
+  }
+}
 ```
 
-👉 Fully automated system bootstrapping.
+---
+
+## 🌐 Remote Index
+
+Index manifest enables:
+
+* GitHub-based installs
+* version lookup
+* module discovery
 
 ---
 
-## ⚠️ Guidelines
+## 🏷️ Metadata (Optional)
 
-* Keep manifests **lightweight**
-* Do not over-engineer early
-* Only add fields when needed
-* Prefer clarity over completeness
+```json
+{
+  "name": "Inventory",
+  "version": "1.2.0"
+}
+```
+
+Used for UI / tooling.
 
 ---
 
-## 🚀 Future Possibilities
+## 🚀 Future Features
 
-Advanced manifests unlock:
-
-* auto-installers
-* dependency graphs
-* module marketplaces
-* remote updates
+* dependency resolver
+* auto installer
+* module registry
 * version locking
+
+---
+
+## 📏 Guidelines
+
+* Keep manifests simple
+* Avoid deep dependency chains
+* Prefer explicit dependencies
 
 ---
 
 ## 🔗 Related
 
 * [[Manifests]]
-* [[Architecture]]
