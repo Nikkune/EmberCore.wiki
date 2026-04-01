@@ -107,7 +107,10 @@ Example:
 {
   "name": "my-project",
   "version": "major.minor.patch",
-  "dependencies": []
+  "dependencies": [],
+  "install": {
+    "root": "/apps/my-project",
+  }
 }
 ```
 
