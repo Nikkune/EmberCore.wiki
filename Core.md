@@ -70,8 +70,8 @@ src/core/my-system.manifest.json
 ```json
 {
   "name": "my-system",
-  "type": "component",
-  "entry": "./my-system.ts"
+  "version": "major.minor.patch",
+  "dependencies": []
 }
 ```
 
