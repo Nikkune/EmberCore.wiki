@@ -37,7 +37,7 @@ src/modules/my-module/
 ```json
 {
   "name": "my-module",
-  "type": "module",
+  "type": "component",
   "entry": "./index.ts"
 }
 ```
