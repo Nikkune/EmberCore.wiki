@@ -30,7 +30,7 @@ src/projects/my-project/
 ```
 
 * `main.ts` → entrypoint
-* `my-project.manifest.json` → 👉 See [[Manifests]]
+* `my-project.manifest.json` → 👉 See [[#-creating-a-new-project]]
 * additional files → optional (logic, config, helpers)
 
 ---
