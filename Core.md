@@ -70,7 +70,7 @@ src/core/my-system.manifest.json
 ```json
 {
   "name": "my-system",
-  "type": "core",
+  "type": "component",
   "entry": "./my-system.ts"
 }
 ```
