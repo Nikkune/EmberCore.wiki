@@ -295,7 +295,7 @@ Use cases:
 
 ## Related
 
-* [[UI]]
+* [[Modules/UI]]
 * [[Rendering System]]
 * [[Advanced Usage]]
 * [[State Manager]]
