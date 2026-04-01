@@ -31,14 +31,14 @@ Modules are designed to be:
 ```text
 src/modules/my-module/
   index.ts
-  index.manifest.json
+  my-module.manifest.json
 ```
 
 ```json
 {
   "name": "my-module",
-  "type": "component",
-  "entry": "./index.ts"
+  "version": "major.minor.patch",
+  "dependencies": []
 }
 ```
 
