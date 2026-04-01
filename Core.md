@@ -60,6 +60,25 @@ It wraps ComputerCraft APIs into **safe, reusable, and typed abstractions**.
 
 ---
 
+## Creating a Core File
+
+```text
+src/core/my-system.ts
+src/core/my-system.manifest.json
+```
+
+```json
+{
+  "name": "my-system",
+  "type": "core",
+  "entry": "./my-system.ts"
+}
+```
+
+👉 See [[Manifests]]
+
+---
+
 ## 📏 Design Rules
 
 * No dependency on Modules or Projects
