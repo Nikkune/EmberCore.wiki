@@ -1,7 +1,3 @@
-Voici la version **entièrement en anglais**, propre et prête pour ton wiki 👇
-
----
-
 # Modules / UI
 
 ## Overview
