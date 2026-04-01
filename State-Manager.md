@@ -185,6 +185,6 @@ Potential additions:
 
 ## Related
 
-* [[Module/UI]]
+* [[Modules/UI]]
 * [[Advanced Usage]]
 * [[Event System]]
