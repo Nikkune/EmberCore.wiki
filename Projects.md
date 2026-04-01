@@ -100,7 +100,7 @@ src/projects/my-project/main.ts
 3. Add the matching manifest:
 
 ```text
-src/projects/my-project/main.manifest.json
+src/projects/my-project/my-project.manifest.json
 ```
 
 Example:
