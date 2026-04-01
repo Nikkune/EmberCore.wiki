@@ -136,6 +136,7 @@ dist/
 
 ## 📚 Next
 
+* See: [[Manifests]]
 * Dive into Core → [[Core]]
 * Explore Modules → [[Modules]]
 * Build a project → [[Projects]]
