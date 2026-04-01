@@ -1,0 +1,129 @@
+# 🚀 Projects
+
+> *Final programs built with EmberCore.*
+
+---
+
+## ✨ Overview
+
+The **Projects** layer contains runnable programs.
+
+A project is where everything comes together:
+
+* Core systems
+* Modules
+* Configuration
+* Runtime logic
+
+👉 This is what you actually run in ComputerCraft.
+
+---
+
+## 🧱 Structure
+
+A typical project looks like:
+
+```text id="j9s2ld"
+src/projects/my-project/
+  main.ts
+```
+
+* `main.ts` → entrypoint
+* additional files → optional (logic, config, helpers)
+
+---
+
+## ▶️ Running a Project
+
+After building:
+
+```bash id="wq0x2k"
+npm run build
+```
+
+Run in ComputerCraft:
+
+```lua id="9l2k3m"
+main
+```
+
+---
+
+## 📦 What a Project Does
+
+Projects are responsible for:
+
+* orchestrating systems
+* connecting modules together
+* handling runtime logic
+* managing configuration
+
+---
+
+## 📏 Rules
+
+* Keep projects **thin**
+* Avoid duplicating logic from Core or Modules
+* Use Modules whenever possible
+* Focus on composition, not implementation
+
+---
+
+## 🧪 Example
+
+```ts id="8k2d1f"
+import { Inventory } from "@core/inventory"
+
+const chest = Inventory.fromName("minecraft:chest_0")
+
+print(chest.countAllItems())
+```
+
+---
+
+## 🚀 Creating a New Project
+
+1. Create a folder:
+
+```text
+src/projects/my-project/
+```
+
+2. Add the main file:
+
+```text
+src/projects/my-project/main.ts
+```
+
+3. Add the matching manifest:
+
+```text
+src/projects/my-project/main.manifest.json
+```
+
+Example:
+
+```json
+{
+  "name": "my-project",
+  "type": "project",
+  "entry": "./main.ts"
+}
+```
+
+👉 See [[Manifests]]
+
+4. Build:
+
+```bash
+npm run build
+```
+
+4. Run in-game
+
+---
+
+## 🔗 Next
+
+* Learn Core → [[Core]]
+* Explore Modules → [[Modules]]
