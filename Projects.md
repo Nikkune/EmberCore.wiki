@@ -26,9 +26,11 @@ A typical project looks like:
 ```text id="j9s2ld"
 src/projects/my-project/
   main.ts
+  my-project.manifest.json
 ```
 
 * `main.ts` → entrypoint
+* `my-project.manifest.json` → 👉 See [[Manifests]]
 * additional files → optional (logic, config, helpers)
 
 ---
