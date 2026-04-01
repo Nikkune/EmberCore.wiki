@@ -1,5 +1,3 @@
-# EmberCore Wiki
-
 ## Overview
 
 * [[Home]]
