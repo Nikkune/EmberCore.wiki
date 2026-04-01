@@ -35,6 +35,7 @@
 
 * [[Projects]]
 
-## Project
+## Platform
 
+* [[Deployment & Installer]]
 * [[Roadmap]]
