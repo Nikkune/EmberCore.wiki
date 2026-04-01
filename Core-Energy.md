@@ -1,32 +1,44 @@
-# Core / Tank
+# Core / Energy
 
 ## Overview
-Fluid storage wrapper for inspecting tanks and moving named fluids between peripherals.
+Small wrapper around an energy storage peripheral to expose common energy queries.
 
 ## Responsibilities
-- Wrap fluid storage peripherals.
-- List tanks and inspect tank slots.
-- Count available fluids by name.
-- Push and pull fluids with validation.
+- Wrap an energy peripheral by name.
+- Read stored energy and total capacity.
+- Compute free space and fill percentage.
+- Expose simple empty/full state helpers.
 
 ## API
 
-### Tank.fromName
+### Energy.fromName
 
 ```ts
-public static fromName(name: string): Tank
+public static fromName(name: string): Energy
 ```
 
-### list
+### getStored
 
 ```ts
-public list(): (FluidTank | undefined)[]
+public getStored(): number
 ```
 
-### getTank
+### getCapacity
 
 ```ts
-public getTank(slot: number): FluidTank | undefined
+public getCapacity(): number
+```
+
+### getFreeSpace
+
+```ts
+public getFreeSpace(): number
+```
+
+### getPercent
+
+```ts
+public getPercent(): number
 ```
 
 ### isEmpty
@@ -35,71 +47,39 @@ public getTank(slot: number): FluidTank | undefined
 public isEmpty(): boolean
 ```
 
-### getTotalAmount
+### isFull
 
 ```ts
-public getTotalAmount(): number
-```
-
-### getAmount
-
-```ts
-public getAmount(fluidName: string): number
-```
-
-### hasFluid
-
-```ts
-public hasFluid(fluidName: string): boolean
-```
-
-### getFluids
-
-```ts
-public getFluids(): FluidStack[]
-```
-
-### pushTo
-
-```ts
-public pushTo(target: Tank, limit: number, fluidName: string): number
-```
-
-### pullFrom
-
-```ts
-public pullFrom(source: Tank, limit: number, fluidName: string): number
+public isFull(): boolean
 ```
 
 ## Usage
 
 ```ts
-import { Tank } from "@core/tank";
+import { Energy } from "@core/energy";
 
-const input = Tank.fromName("left");
-const output = Tank.fromName("right");
+const battery = Energy.fromName("back");
 
-const moved = input.pushTo(output, 1000, "minecraft:lava");
-print(`Moved: ${moved}`);
+print(`Stored: ${battery.getStored()}`);
+print(`Percent: ${battery.getPercent()}`);
 ```
 
 ## Manifest
 
 ```json
 {
-  "id": "tank",
+  "id": "energy",
   "version": "1.0.0",
-  "dependencies": ['peripheral', 'errors'],
+  "dependencies": ['peripheral'],
 }
 ```
 
 👉 See [[Manifests]]
 
 ## Notes
-Transfer methods validate positive limits and throw `TankError` when given invalid input.
+This core focuses on read-oriented convenience methods rather than transfer operations.
 
 ## Related
 - [[Core]]
 - [[Manifests]]
 - [[Core/Peripheral]]
-- [[Core/Errors]]
