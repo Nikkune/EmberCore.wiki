@@ -106,8 +106,8 @@ Example:
 ```json
 {
   "name": "my-project",
-  "type": "project",
-  "entry": "./main.ts"
+  "version": "major.minor.patch",
+  "dependencies": []
 }
 ```
 
