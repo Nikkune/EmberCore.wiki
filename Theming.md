@@ -294,7 +294,7 @@ mergeComponentStyle(baseStyle, overrideStyle);
 
 ## Related
 
-* [[UI]]
+* [[Modules/UI]]
 * [[Rendering System]]
 * [[Advanced Usage]]
 * [[State Manager]]
