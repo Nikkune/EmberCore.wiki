@@ -171,6 +171,7 @@ inventory.manifest.json
 
 ## 🔗 Related
 
+* [[Advanced Manifests]]
 * [[Architecture]]
 * [[Conventions]]
 * scripts/manifest
