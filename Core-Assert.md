@@ -69,8 +69,8 @@ print(`Using side: ${monitorSide}`);
 
 ```json
 {
-  "id": "assert",
-  "version": "major.minor.patch",
+  "id": "Assert",
+  "version": "1.0.0",
   "dependencies": [],
 }
 ```
