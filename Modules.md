@@ -26,6 +26,26 @@ Modules are designed to be:
 
 ---
 
+## Creating a Module
+
+```text
+src/modules/my-module/
+  index.ts
+  index.manifest.json
+```
+
+```json
+{
+  "name": "my-module",
+  "type": "module",
+  "entry": "./index.ts"
+}
+```
+
+👉 See [[Manifests]]
+
+---
+
 ## 🧱 What Modules Are For
 
 Modules are used to:
