@@ -1,93 +1,35 @@
 # 📦 Manifests
 
-> *The invisible glue that makes EmberCore modular.*
+> *The system that powers discovery, dependency resolution and deployment.*
 
 ---
 
 ## ✨ Overview
 
-In EmberCore, **manifests describe what exists** in your system.
+In EmberCore, manifests are **the source of truth** for everything:
 
-Instead of hardcoding everything, the framework relies on simple `.manifest.json` files to:
+* components (core + modules)
+* projects
+* dependencies
+* files
+* installation behavior
 
-* discover systems automatically
-* organize the project
-* prepare automation (build, deploy, updates)
-
-👉 No magic. Just structured metadata.
-
----
-
-## 🔥 Why It Matters
-
-Manifests are what make EmberCore **scalable**.
-
-Without them:
-
-* every module would need manual wiring
-* adding new features would be painful
-
-With them:
-
-* everything is **auto-discovered**
-* your project stays **clean and modular**
+👉 Nothing is hardcoded. Everything is declared.
 
 ---
 
-## 📁 Where They Live
+## 🧱 Manifest Types
 
-Manifests always live next to their source file:
+### 🔹 Component
 
-```text id="r2n6ph"
-src/core/inventory.ts
-src/core/inventory.manifest.json
-```
+Represents any reusable system:
 
-👉 Code + metadata = always in sync
+* core
+* modules
 
----
-
-## 🧱 Basic Structure
-
-A manifest is intentionally simple:
-
-```json id="z0z8tw"
+```json
 {
-  "name": "inventory",
-  "type": "core",
-  "entry": "./inventory.ts"
-}
-```
-
-### Fields
-
-* `name` → unique identifier
-* `type` → `core`, `module`, or `project`
-* `entry` → entry file
-
----
-
-## 🧩 Types of Manifests
-
-### 🔹 Core
-
-Low-level building blocks.
-
-```json id="n7a2du"
-{
-  "type": "core"
-}
-```
-
----
-
-### 🔹 Module
-
-Reusable systems built on top of Core.
-
-```json id="6q6w0o"
-{
-  "type": "module"
+  "type": "component"
 }
 ```
 
@@ -95,9 +37,9 @@ Reusable systems built on top of Core.
 
 ### 🔹 Project
 
-Final runnable programs.
+Represents a runnable program:
 
-```json id="5q0n3y"
+```json
 {
   "type": "project"
 }
@@ -105,67 +47,139 @@ Final runnable programs.
 
 ---
 
-## ⚙️ How It Works
+## 📦 Base Structure
 
-Behind the scenes, EmberCore:
-
-1. Scans the project for all manifests
-2. Validates them
-3. Builds a registry
-
-```text id="0d4q0k"
-*.manifest.json
+```json
+{
+  "id": "inventory",
+  "manifestVersion": 1,
+  "name": "Inventory",
+  "type": "component",
+  "version": "1.0.0",
+  "dependencies": [],
+  "files": ["inventory.lua"]
+}
 ```
 
-This is handled by:
+---
 
-```text id="c6yo0v"
-scripts/manifest/
+## 📁 Project Structure
+
+```json
+{
+  "id": "my-project",
+  "manifestVersion": 1,
+  "name": "My Project",
+  "type": "project",
+  "version": "1.0.0",
+  "dependencies": ["inventory"],
+  "files": ["main.lua"],
+  "entry": "main.lua"
+}
 ```
 
-👉 This is what enables automation later.
+---
+
+## 🔗 Dependencies
+
+Dependencies are defined using manifest IDs:
+
+```json
+{
+  "dependencies": ["peripheral", "logger"]
+}
+```
+
+👉 This enables:
+
+* dependency resolution
+* load ordering
+* future installers
+
+---
+
+## 📂 Files
+
+```json
+{
+  "files": ["inventory.lua"]
+}
+```
+
+Defines what should be included in builds or deployments.
+
+---
+
+## 🔢 Versioning
+
+```json
+{
+  "version": "1.0.0"
+}
+```
+
+Used for:
+
+* updates
+* compatibility
+* deployment systems
+
+---
+
+## ⚙️ Install (Projects Only)
+
+```json
+{
+  "install": {
+    "root": "/apps/my-project",
+    "startup": true
+  }
+}
+```
+
+Options:
+
+* `root` → installation path
+* `startup` → run automatically
+* `preserve` → keep existing files
+
+---
+
+## 🧠 How It Works
+
+The system:
+
+1. Scans all manifests
+2. Builds an index
+3. Resolves dependencies
+4. Prepares deployment
+
+---
+
+## 📦 Index Manifest
+
+Generated file:
+
+```json
+{
+  "repository": "...",
+  "branch": "main",
+  "components": {},
+  "projects": {}
+}
+```
+
+👉 Used for remote installs and updates.
 
 ---
 
 ## 📏 Rules
 
-Keep it simple:
-
-* One manifest per main file
-* Same name as the source file
-* No logic — data only
-* Keep it minimal
-
----
-
-## 🚀 Why This Is Powerful
-
-Manifests unlock future features:
-
-* automatic module loading
-* dependency resolution
-* project installers
-* GitHub deployment
-* in-game updates
-
-👉 This is the foundation for everything advanced.
-
----
-
-## 🧪 Example
-
-```text id="1c6l7v"
-inventory.ts
-inventory.manifest.json
-```
-
-```json id="b5j3xk"
-{
-  "name": "inventory",
-  "type": "core",
-  "entry": "./inventory.ts"
-}
-```
+* One manifest per system
+* IDs must be unique
+* Dependencies must exist
+* Keep manifests minimal
+* No logic inside
 
 ---
 
@@ -173,5 +187,3 @@ inventory.manifest.json
 
 * [[Advanced Manifests]]
 * [[Architecture]]
-* [[Conventions]]
-* scripts/manifest
