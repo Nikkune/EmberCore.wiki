@@ -19,6 +19,13 @@ A project is where everything comes together:
 
 ---
 
+## 📦 Available Projects
+
+* 🔥 [[Projects/Smeltery]] → a Tinkers' Construct Smeltery that runs itself, controlled from a touch monitor
+  (`embercore install smeltery-controller` / `smeltery-display`)
+
+---
+
 ## 🧱 Structure
 
 A typical project looks like:
@@ -130,5 +137,6 @@ npm run build
 
 ## 🔗 Next
 
+* Split a project into roles → [[Advanced Manifests]]
 * Learn Core → [[Core]]
 * Explore Modules → [[Modules]]

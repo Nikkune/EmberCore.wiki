@@ -53,6 +53,16 @@ public static listSides(): Side[]
 public static has(name: PeripheralName): boolean
 ```
 
+### Peripheral.hasType
+
+```ts
+public static hasType(name: PeripheralName, expectedType: string): boolean
+```
+
+True when the peripheral has the given type, secondary types included (a chest is both
+`minecraft:chest` and `inventory`). Falls back to the primary type on CC versions without
+`peripheral.hasType`.
+
 ### Peripheral.getType
 
 ```ts

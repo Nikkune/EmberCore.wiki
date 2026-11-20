@@ -71,6 +71,15 @@ public countAllItems(): number
 public pushTo(target: Inventory, fromSlot: number, limit?: number, toSlot?: number): number
 ```
 
+### push
+
+```ts
+public push(target: Inventory, fromSlot: number, limit?: number, toSlot?: number): number
+```
+
+`pushTo` without the slot check: one peripheral call (one game tick) instead of two. Use it for a slot you
+just read from this inventory (`list`, `getItem`), so known to exist.
+
 ### pullFrom
 
 ```ts

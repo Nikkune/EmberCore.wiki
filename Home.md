@@ -18,7 +18,8 @@ npm install
 npm run build
 ```
 
-Copy `dist/` to your ComputerCraft computer.
+Copy `luas/` to your ComputerCraft computer, or install published components in game with `embercore`
+(see [[Deployment & Installer]]).
 
 ➡️ [[Getting Started]]
 
@@ -38,7 +39,8 @@ Copy `dist/` to your ComputerCraft computer.
 
 * [[Core]]
 * [[Modules]]
-* [[Projects]]
+* [[Projects]] → [[Projects/Smeltery]]
+* [[Deployment & Installer]]
 * [[Conventions]]
 
 ---

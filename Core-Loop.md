@@ -8,6 +8,7 @@ Looping and retry helpers for repeated tasks, waits, and resilient execution flo
 - Run tasks forever or at fixed intervals.
 - Repeat until a condition becomes true.
 - Retry result-based tasks with delay and logging.
+- Keep long tasks from hitting "Too long without yielding".
 
 ## API
 
@@ -40,6 +41,16 @@ public static until(condition: LoopCondition, task: LoopTask, intervalSeconds = 
 ```ts
 public static retry<T>(task: LoopResultTask<T>, options: RetryOptions): Result<T, EmberError>
 ```
+
+### Loop.yieldIfBusy
+
+```ts
+public static yieldIfBusy(): void
+```
+
+Yields without waiting a tick (it queues an event and waits for it) when nothing yielded for a while, so a
+long task never hits "Too long without yielding". `Loop.forever` with no interval calls it on every turn.
+Other events arriving at that instant are not seen by this coroutine.
 
 ## Usage
 

@@ -25,15 +25,20 @@
 * [[Core/Result]]
 * [[Core/Table]]
 * [[Core/Tank]]
+* [[Utils/Helpers]]
 
 ## Modules
 
 * [[Modules]]
 * [[Modules/UI]]
+* [[Modules/Tinkers]]
+* [[Modules/Fluids]]
+* [[Modules/Net]]
 
 ## Projects
 
 * [[Projects]]
+* [[Projects/Smeltery]]
 
 ## Platform
 

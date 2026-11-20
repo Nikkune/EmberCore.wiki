@@ -11,6 +11,13 @@ Convenience wrapper for ComputerCraft parallel execution patterns.
 
 ## API
 
+### Task types
+
+```ts
+export type ParallelTask = () => void;
+export type ParallelResultTask<T> = () => Result<T, EmberError>;
+```
+
 ### Parallel.all
 
 ```ts

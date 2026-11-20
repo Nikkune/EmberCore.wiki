@@ -24,6 +24,18 @@ Modules are designed to be:
 
 * [[Modules/UI]] → terminal & monitor rendering system
 
+### 🔥 Tinkers' Construct
+
+* [[Modules/Tinkers]] → Smeltery, casting tables & basins, alloys, what items melt into
+
+### 💧 Fluids
+
+* [[Modules/Fluids]] → pools of fluid reservoirs that never mix fluids
+
+### 📡 Network
+
+* [[Modules/Net]] → messages, broadcasts and requests between computers (rednet)
+
 ---
 
 ## Creating a Module
@@ -71,7 +83,6 @@ Modules are used to:
 Planned additions:
 
 * storage systems
-* network / messaging
 * automation controllers
 * monitoring systems
 

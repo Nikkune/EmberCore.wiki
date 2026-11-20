@@ -57,6 +57,7 @@ It wraps ComputerCraft APIs into **safe, reusable, and typed abstractions**.
 
 * [[Core/Result]] → result pattern (ok / error)
 * [[Core/Table]] → table helpers
+* [[Utils/Helpers]] → optional fields (`exactOptionalPropertyTypes`)
 
 ---
 
